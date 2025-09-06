@@ -4,7 +4,7 @@ micronaut:
   io:
     watch:
       paths: src/main
-      restart: false # enabled dev server with env vars MICRONAUT_IO_WATCH_RESTART=true
+      restart: false
   server:
     thread-selection: AUTO
     max-request-size: 10485760
@@ -42,8 +42,7 @@ micronaut:
         signatures:
           secret:
             generator:
-              secret: "pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!"
-
+              secret: "pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!pleasechangeme!"
     redirect:
       login-success: "/ui"
       forbidden:
@@ -51,7 +50,7 @@ micronaut:
       unauthorized:
         url: "/ui/login/unauthorized"
       login-failure: "/ui/login/failed"
-      logout:  "/ui"
+      logout: "/ui"
     intercept-url-map:
       - pattern: "/ui/**"
         access: "isAnonymous()"
@@ -76,7 +75,6 @@ micronaut:
     client:
       allow-block-event-loop: true
 
-
 jackson:
   serialization:
     writeDatesAsTimestamps: false
@@ -92,6 +90,12 @@ endpoints:
     write-sensitive: false
 
 akhq:
+  # 添加 Kafka 集群配置
+  connections:
+    local:
+      properties:
+        bootstrap.servers: "localhost:9092"
+
   server:
     access-log:
       enabled: true
@@ -105,7 +109,6 @@ akhq:
       properties:
         max.poll.records: 25000
         isolation.level: read_committed
-        # group.id: Akhq
         enable.auto.commit: "false"
         default.api.timeout.ms: 15000
 
@@ -144,44 +147,42 @@ akhq:
     default-group: admin
     roles:
       reader:
-        - resources: [ "TOPIC", "TOPIC_DATA", "CONSUMER_GROUP", "CONNECT_CLUSTER", "CONNECTOR", "SCHEMA", "NODE", "ACL", "KSQLDB" ]
-          actions: [ "READ" ]
-        - resources: [ "TOPIC", "NODE" ]
-          actions: [ "READ_CONFIG" ]
+        - resources: ["TOPIC", "TOPIC_DATA", "CONSUMER_GROUP", "CONNECT_CLUSTER", "CONNECTOR", "SCHEMA", "NODE", "ACL", "KSQLDB"]
+          actions: ["READ"]
+        - resources: ["TOPIC", "NODE"]
+          actions: ["READ_CONFIG"]
       topic-admin:
-        - resources: [ "TOPIC", "TOPIC_DATA" ]
-          actions: [ "READ", "CREATE", "UPDATE", "DELETE", "READ_CONFIG", "ALTER_CONFIG" ]
+        - resources: ["TOPIC", "TOPIC_DATA"]
+          actions: ["READ", "CREATE", "UPDATE", "DELETE", "READ_CONFIG", "ALTER_CONFIG"]
       topic-data-admin:
-        - resources: [ "TOPIC_DATA" ]
-          actions: [ "READ", "CREATE", "DELETE" ]
-        - resources: [ "TOPIC" ]
-          actions: [ "READ" ]
+        - resources: ["TOPIC_DATA"]
+          actions: ["READ", "CREATE", "DELETE"]
+        - resources: ["TOPIC"]
+          actions: ["READ"]
       consumer-group-admin:
-        - resources: [ "CONSUMER_GROUP" ]
-          actions: [ "READ", "UPDATE_OFFSET", "DELETE", "DELETE_OFFSET" ]
+        - resources: ["CONSUMER_GROUP"]
+          actions: ["READ", "UPDATE_OFFSET", "DELETE", "DELETE_OFFSET"]
       connect-cluster-reader:
-        - resources: [ "CONNECT_CLUSTER" ]
-          actions: [ "READ" ]
+        - resources: ["CONNECT_CLUSTER"]
+          actions: ["READ"]
       connector-admin:
-        - resources: [ "CONNECTOR" ]
-          actions: [ "READ", "CREATE", "DELETE", "UPDATE_STATE" ]
+        - resources: ["CONNECTOR"]
+          actions: ["READ", "CREATE", "DELETE", "UPDATE_STATE"]
       schema-admin:
-        - resources: [ "SCHEMA" ]
-          actions: [ "READ", "CREATE", "UPDATE", "DELETE", "DELETE_VERSION" ]
+        - resources: ["SCHEMA"]
+          actions: ["READ", "CREATE", "UPDATE", "DELETE", "DELETE_VERSION"]
       node-admin:
-        - resources: [ "NODE" ]
-          actions: [ "READ", "READ_CONFIG", "ALTER_CONFIG" ]
+        - resources: ["NODE"]
+          actions: ["READ", "READ_CONFIG", "ALTER_CONFIG"]
       acl-reader:
-        - resources: [ "ACL" ]
-          actions: [ "READ" ]
+        - resources: ["ACL"]
+          actions: ["READ"]
       ksqldb-admin:
-        - resources: [ "KSQLDB" ]
-          actions: [ "READ", "EXECUTE" ]
+        - resources: ["KSQLDB"]
+          actions: ["READ", "EXECUTE"]
     groups:
       reader:
         - role: reader
-          # patterns: [ ".*" ]
-          # clusters: [ ".*" ]
       admin:
         - role: node-admin
         - role: topic-admin
