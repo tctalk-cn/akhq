@@ -28,7 +28,7 @@
     "@vuepress/plugin-register-components": "^v2.0.0-rc.103",
     "@vuepress/plugin-search": "^2.0.0-rc.106",
     "@vuepress/theme-default": "^2.0.0-rc.106",
-    "glob": "^11.0.2",
+    "glob": "^12.0.0",
     "http-server": "^14.1.1",
     "inflection": "^3.0.2",
     "lodash.sortby": "^4.7.0",
